@@ -1,0 +1,16 @@
+[package]
+name = "loader-api"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+client = ["dep:ureq"]
+server = []
+
+[dependencies]
+loader-protection = { path = "../protection" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", optional = true, default-features = false, features = ["rustls"] }
+url = "2.5"
